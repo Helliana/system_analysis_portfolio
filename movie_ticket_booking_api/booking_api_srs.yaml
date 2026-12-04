@@ -48,24 +48,56 @@ paths:
                 anyOf:
                   - $ref: '#/components/schemas/seancesResponse'
                   - $ref: '#/components/schemas/seancesAdmin'
-        '400':
-          description: Неверный формат запроса
+        '401':
+          description: | 
+            Возможные ошибки:
+              - UNAUTHORIZED — Authentication is required or has failed.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-        '404':
-          description: Сеансы не найдены
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+        '403':
+          description: |
+            Возможные ошибки:
+              - FORBIDDEN
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
     post:
       tags:
         - Seances
@@ -188,32 +220,169 @@ paths:
                     type: integer
                     example: 12361235
         '400':
-          description: Неверный формат запроса
+          description: | 
+            Возможные ошибки:
+              - INVALID_JSON
+              - INVALID_PARAMETER
+              - REQUIRED_PARAMETER_MISSING
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidJson:
+                  summary: Invalid JSON
+                  value:
+                    code: 400
+                    internalCode: INVALID_JSON
+                    message: Invalid JSON in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing."    
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidJson:
+                  summary: Invalid JSON
+                  value:
+                    code: 400
+                    internalCode: INVALID_JSON
+                    message: Invalid JSON in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing." 
+        '401':
+          description: | 
+            Возможные ошибки:
+              - UNAUTHORIZED — Authentication is required or has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+        '403':
+          description: |
+            Возможные ошибки:
+              - FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
         '404':
-          description: Сеанс не найден
+          description: |
+            Возможные ошибки:
+              - MOVIE_NOT_FOUND
+              - AUDITORIUM_NOT_FOUND
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                movieNotFound:
+                  summary: Movie not found
+                  value:
+                    code: 404
+                    internalCode: MOVIE_NOT_FOUND
+                    message: Movie was not found.
+                auditoriumNotFound:
+                  summary: Auditorium not found
+                  value:
+                    code: 404
+                    internalCode: AUDITORIUM_NOT_FOUND
+                    message: Auditorium was not found.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                movieNotFound:
+                  summary: Movie not found
+                  value:
+                    code: 404
+                    internalCode: MOVIE_NOT_FOUND
+                    message: Movie was not found.
+                auditoriumNotFound:
+                  summary: Auditorium not found
+                  value:
+                    code: 404
+                    internalCode: AUDITORIUM_NOT_FOUND
+                    message: Auditorium was not found.
         '409':
-          description: Конфликт - зал занят в указанное время
+          description: |
+            Возможные ошибки:
+              - AUDITORIUM_OCCUPIED
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                auditoriumOccupied:
+                  summary: User has no permissions.
+                  value:
+                    code: 409
+                    internalCode: AUDITORIUM_OCCUPIED
+                    message: Auditorium is already occupied at the specified time.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                auditoriumOccupied:
+                  summary: User has no permissions.
+                  value:
+                    code: 409
+                    internalCode: AUDITORIUM_OCCUPIED
+                    message: Auditorium is already occupied at the specified time.
   /seances/{seanceId}:
     patch:
       tags:
@@ -267,32 +436,176 @@ paths:
               schema:
                 $ref: '#/components/schemas/seance'
         '400':
-            description: Неверный формат запроса
-            content:
-              application/json:
-                schema:
-                  $ref: '#/components/schemas/ErrorResponse'
-              application/xml:
-                schema:
-                  $ref: '#/components/schemas/ErrorResponse'
+          description: | 
+            Возможные ошибки:
+              - INVALID_JSON
+              - INVALID_PARAMETER
+              - REQUIRED_PARAMETER_MISSING
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidJson:
+                  summary: Invalid JSON
+                  value:
+                    code: 400
+                    internalCode: INVALID_JSON
+                    message: Invalid JSON in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing." 
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidJson:
+                  summary: Invalid JSON
+                  value:
+                    code: 400
+                    internalCode: INVALID_JSON
+                    message: Invalid JSON in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing." 
+        '401':
+          description: | 
+            Возможные ошибки:
+              - UNAUTHORIZED — Authentication is required or has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+        '403':
+          description: |
+            Возможные ошибки:
+              - FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
         '404':
-          description: Сеанс не найден
+          description: |
+            Возможные ошибки:
+              - MOVIE_NOT_FOUND
+              - AUDITORIUM_NOT_FOUND
+              - SEANCE_NOT_FOUND
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                movieNotFound:
+                  summary: Movie not found
+                  value:
+                    code: 404
+                    internalCode: MOVIE_NOT_FOUND
+                    message: Movie was not found.
+                auditoriumNotFound:
+                  summary: Auditorium not found
+                  value:
+                    code: 404
+                    internalCode: AUDITORIUM_NOT_FOUND
+                    message: Auditorium was not found.
+                seanceNotFound:
+                  summary: Seance not found
+                  value:
+                    code: 404
+                    internalCode: SEANCE_NOT_FOUND
+                    message: Seance was not found.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                movieNotFound:
+                  summary: Movie not found
+                  value:
+                    code: 404
+                    internalCode: MOVIE_NOT_FOUND
+                    message: Movie was not found.
+                auditoriumNotFound:
+                  summary: Auditorium not found
+                  value:
+                    code: 404
+                    internalCode: AUDITORIUM_NOT_FOUND
+                    message: Auditorium was not found.
         '409':
-          description: Конфликт - зал занят в указанное время
+          description: |
+            Возможные ошибки:
+              - AUDITORIUM_OCCUPIED
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                auditoriumOccupied:
+                  summary: User has no permissions.
+                  value:
+                    code: 409
+                    internalCode: AUDITORIUM_OCCUPIED
+                    message: Auditorium is already occupied at the specified time.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                auditoriumOccupied:
+                  summary: User has no permissions.
+                  value:
+                    code: 409
+                    internalCode: AUDITORIUM_OCCUPIED
+                    message: Auditorium is already occupied at the specified time.
   /seances/{seanceId}/seats:
     get:
       tags:
@@ -412,25 +725,137 @@ paths:
                           type: number
                           example: 250.00
         '400':
-          description: Неверный формат запроса
+          description: | 
+            Возможные ошибки:
+              - INVALID_PARAMETER
+              - REQUIRED_PARAMETER_MISSING
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidJson:
+                  summary: Invalid JSON
+                  value:
+                    code: 400
+                    internalCode: INVALID_JSON
+                    message: Invalid JSON in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'seanceId'  is missing."    
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidJson:
+                  summary: Invalid JSON
+                  value:
+                    code: 400
+                    internalCode: INVALID_JSON
+                    message: Invalid JSON in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+        '401':
+          description: | 
+            Возможные ошибки:
+              - UNAUTHORIZED — Authentication is required or has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+        '403':
+          description: |
+            Возможные ошибки:
+              - FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
         '404':
-          description: Сеанс не найден
+          description: |
+            Возможные ошибки:
+              - MOVIE_NOT_FOUND
+              - AUDITORIUM_NOT_FOUND
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                movieNotFound:
+                  summary: Movie not found
+                  value:
+                    code: 404
+                    internalCode: MOVIE_NOT_FOUND
+                    message: Movie was not found.
+                auditoriumNotFound:
+                  summary: Auditorium not found
+                  value:
+                    code: 404
+                    internalCode: AUDITORIUM_NOT_FOUND
+                    message: Auditorium was not found.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-
-  
+              examples:
+                movieNotFound:
+                  summary: Movie not found
+                  value:
+                    code: 404
+                    internalCode: MOVIE_NOT_FOUND
+                    message: Movie was not found.
+                auditoriumNotFound:
+                  summary: Auditorium not found
+                  value:
+                    code: 404
+                    internalCode: AUDITORIUM_NOT_FOUND
+                    message: Auditorium was not found.
   /bookings/{bookingId}:
     get:
       tags:
@@ -450,28 +875,117 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/booking'
+                allOf:
+                  - $ref: '#/components/schemas/booking'
+                  - type: object
+                    properties: 
+                      bonusPointsReceived:
+                        description: Кол-во начисленных бонусов. Рассчитывается как 10% от totalPrice. Может быть 0 если статус бронирования Pending.
+                        type: integer
+                        example: 1234543
             application/xml:
               schema:
                 $ref: '#/components/schemas/booking'
         '400':
-          description: Неверный формат запроса
+          description: | 
+            Возможные ошибки:
+              - INVALID_PARAMETER
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+        '401':
+          description: | 
+            Возможные ошибки:
+              - UNAUTHORIZED — Authentication is required or has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+        '403':
+          description: |
+            Возможные ошибки:
+              - FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
         '404':
-          description: Бронь не найдена
+          description: |
+            Возможные ошибки:
+              - BOOKING_NOT_FOUND
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                bookingNotFound:
+                  summary: Booking not found
+                  value:
+                    code: 404
+                    internalCode: BOOKING_NOT_FOUND
+                    message: Booking was not found.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                bookingNotFound:
+                  summary: Booking not found
+                  value:
+                    code: 404
+                    internalCode: BOOKING_NOT_FOUND
+                    message: Booking was not found.
 
   /bookings:
     post:
@@ -524,6 +1038,14 @@ paths:
                       - userId
                       - seance
                       - bookedSeats
+                cardNumber:
+                  description: Номер бонусной карты
+                  type: string
+                  example: "CARD-12345" 
+                bonusPointsToSpend:
+                  description: Кол-во потраченных бонусов
+                  type: integer
+                  example: 324 
           application/xml:
             schema:
               xml:
@@ -565,6 +1087,14 @@ paths:
                             description: Номер места в зале.
                             type: integer
                             example: 21
+                cardNumber:
+                  description: Номер бонусной карты
+                  type: string
+                  example: "CARD-12345" 
+                bonusPointsToSpend:
+                  description: Кол-во потраченных бонусов
+                  type: integer
+                  example: 324 
       responses:
         '201':
           description: Бронь создана
@@ -576,33 +1106,234 @@ paths:
               schema:
                 $ref: '#/components/schemas/booking'
         '400':
-          description: Неверный формат запроса
+          description: | 
+            Возможные ошибки:
+              - INVALID_JSON
+              - INVALID_PARAMETER
+              - REQUIRED_PARAMETER_MISSING
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidJson:
+                  summary: Invalid JSON
+                  value:
+                    code: 400
+                    internalCode: INVALID_JSON
+                    message: Invalid JSON in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing."    
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidJson:
+                  summary: Invalid JSON
+                  value:
+                    code: 400
+                    internalCode: INVALID_JSON
+                    message: Invalid JSON in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing." 
+        '401':
+          description: | 
+            Возможные ошибки:
+              - UNAUTHORIZED — Authentication is required or has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+        '403':
+          description: |
+            Возможные ошибки:
+              - FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
         '404':
-          description: Сеанс не найден
+          description: |
+            Возможные ошибки:
+              - SEANCE_NOT_FOUND
+              - USER_NOT_FOUND
+              - BONUS_CARD_NOT_FOUND
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                seanceNotFound:
+                  summary: Seance not found
+                  value:
+                    code: 404
+                    internalCode: SEANCE_NOT_FOUND
+                    message: Seance was not found.
+                userNotFound:
+                  summary: User not found
+                  value:
+                    code: 404
+                    internalCode: USER_NOT_FOUND
+                    message: User was not found.
+                bonusCardNotFound:
+                  summary: Bonus card not found
+                  value:
+                    code: 404
+                    internalCode: BONUS_CARD_NOT_FOUND
+                    message: Bonus card was not found.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                seanceNotFound:
+                  summary: Seance not found
+                  value:
+                    code: 404
+                    internalCode: SEANCE_NOT_FOUND
+                    message: Seance was not found.
+                userNotFound:
+                  summary: User not found
+                  value:
+                    code: 404
+                    internalCode: USER_NOT_FOUND
+                    message: User was not found.
+                bonusCardNotFound:
+                  summary: Bonus card not found
+                  value:
+                    code: 404
+                    internalCode: BONUS_CARD_NOT_FOUND
+                    message: Bonus card was not found.
         '409':
-          description: Конфликт - одно или несколько мест заняты в указанное время
+          description: |
+            Возможные ошибки:
+              - SEANCE_NOT_AVAILABLE
+              - SEATS_ALREADY_RESERVED
+              - BONUS_CARD_NOT_ACTIVE
+              - INSUFFICIENT_BONUS_BALANCE
+              - BONUS_LIMIT_EXCEEDED
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                seanceUnavailable:
+                  summary: Seance not available.
+                  value:
+                    code: 409
+                    internalCode: SEANCE_NOT_AVAILABLE
+                    message: Seance is unavailable for booking.
+                seatsAlreadyReserved:
+                  summary: Selected seats were alreasy reserved by someone.
+                  value:
+                    code: 409
+                    internalCode: SEATS_ALREADY_RESERVED
+                    message: One or several selected seats are already booked or reserved by someone.
+                bonusCardNotActive:
+                  summary: Bonus card is inactive.
+                  value:
+                    code: 409
+                    internalCode: BONUS_CARD_NOT_ACTIVE
+                    message: Selected bonus card is inactive.
+                insufficientBonusBalance:
+                  summary: Insufficient balance on the bonus card.
+                  value:
+                    code: 409
+                    internalCode: INSUFFICIENT_BONUS_BALANCE
+                    message: Insufficient bonus balance.
+                bonusLimitExceeded:
+                  summary: Bonus limit exceeded.
+                  value:
+                    code: 409
+                    internalCode: BONUS_LIMIT_EXCEEDED
+                    message: The bonus redemption limit has been exceeded — more than 50% of the ticket price has been specified.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
-
+              examples:
+                seanceUnavailable:
+                  summary: Seance not available.
+                  value:
+                    code: 409
+                    internalCode: SEANCE_NOT_AVAILABLE
+                    message: Seance is unavailable for booking.
+                seatsAlreadyReserved:
+                  summary: Selected seats were alreasy reserved by someone.
+                  value:
+                    code: 409
+                    internalCode: SEATS_ALREADY_RESERVED
+                    message: One or several selected seats are already booked or reserved by someone.
+                bonusCardNotActive:
+                  summary: Bonus card is inactive.
+                  value:
+                    code: 409
+                    internalCode: BONUS_CARD_NOT_ACTIVE
+                    message: Selected bonus card is inactive.
+                insufficientBonusBalance:
+                  summary: Insufficient balance on the bonus card.
+                  value:
+                    code: 409
+                    internalCode: INSUFFICIENT_BONUS_BALANCE
+                    message: Insufficient bonus balance.
+                bonusLimitExceeded:
+                  summary: Bonus limit exceeded.
+                  value:
+                    code: 409
+                    internalCode: BONUS_LIMIT_EXCEEDED
+                    message: The bonus redemption limit has been exceeded — more than 50% of the ticket price has been specified.
   /bookings/{bookingId}/cancel:
     patch:
       tags:
@@ -717,23 +1448,169 @@ paths:
                     enum:
                       - RefundPending
         '400':
-          description: Неверный формат запроса
+          description: | 
+            Возможные ошибки:
+              - INVALID_JSON
+              - INVALID_PARAMETER
+              - REQUIRED_PARAMETER_MISSING
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidJson:
+                  summary: Invalid JSON
+                  value:
+                    code: 400
+                    internalCode: INVALID_JSON
+                    message: Invalid JSON in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing."    
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidJson:
+                  summary: Invalid JSON
+                  value:
+                    code: 400
+                    internalCode: INVALID_JSON
+                    message: Invalid JSON in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing." 
+        '401':
+          description: | 
+            Возможные ошибки:
+              - UNAUTHORIZED — Authentication is required or has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+        '403':
+          description: |
+            Возможные ошибки:
+              - FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
         '404':
-          description: Бронь не найдена
+          description: |
+            Возможные ошибки:
+              - BOOKING_NOT_FOUND
+              - USER_NOT_FOUND
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                bookingNotFound:
+                  summary: Booking not found
+                  value:
+                    code: 404
+                    internalCode: BOOKING_NOT_FOUND
+                    message: Booking was not found.
+                userNotFound:
+                  summary: User not found
+                  value:
+                    code: 404
+                    internalCode: USER_NOT_FOUND
+                    message: User was not found.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                bookingNotFound:
+                  summary: Booking not found
+                  value:
+                    code: 404
+                    internalCode: BOOKING_NOT_FOUND
+                    message: Booking was not found.
+                userNotFound:
+                  summary: User not found
+                  value:
+                    code: 404
+                    internalCode: USER_NOT_FOUND
+                    message: User was not found.
+        '409':
+          description: |
+            Возможные ошибки:
+              - BOOKING_CANNOT_BE_CANCELLED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                bookingCannotCancel:
+                  summary: Booking cannot be cancelled not available.
+                  value:
+                    code: 409
+                    internalCode: BOOKING_CANNOT_BE_CANCELLED
+                    message: Booking cannot be cancelled - it is being refunded or already expired.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                bookingCannotCancel:
+                  summary: Booking cannot be cancelled not available.
+                  value:
+                    code: 409
+                    internalCode: BOOKING_CANNOT_BE_CANCELLED
+                    message: Booking cannot be cancelled - it is being refunded or already expired.
 
 
 components:
@@ -958,6 +1835,22 @@ components:
           example: "2026-11-30 23:59:59"
         bookedSeats:
           $ref: '#/components/schemas/bookedSeats'
+        bonusCardId:
+          description: Номер бонусной карты (системный)
+          type: integer
+          example: 1234543
+        cardNumber:
+          description: Номер бонусной карты (что видит пользователь)
+          type: string
+          example: "CARD-12345" 
+        bonusPointsSpent:
+          description: Кол-во потраченных бонусов
+          type: integer
+          example: 324 
+        cashAmount:
+          description: Кол-во потраченных бонусов
+          type: integer
+          example: 324 
     bookedSeats:
       description: Массив объектов с данными по забронированным местам.
       type: array
@@ -1005,11 +1898,15 @@ components:
         code:
           type: integer
           description: Код ошибки HTTP
-          example: 404
+          example: 400
+        internalCode:
+          type: string
+          description: Внутренний код ошибки
+          example: "INVALID_PARAMETER"
         message:
           type: string
           description: Сообщение об ошибке
-          example: "Ресурс не найден"
+          example: "Parameter {parameter_name} has an invalid value."
 tags:
   - name: Seances
     description: Операции с киносеансами
