@@ -591,7 +591,7 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
                 auditoriumOccupied:
-                  summary: User has no permissions.
+                  summary: Auditorium is already occupied.
                   value:
                     code: 409
                     internalCode: AUDITORIUM_OCCUPIED
@@ -601,7 +601,7 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
                 auditoriumOccupied:
-                  summary: User has no permissions.
+                  summary: Auditorium is already occupied.
                   value:
                     code: 409
                     internalCode: AUDITORIUM_OCCUPIED
@@ -1625,6 +1625,671 @@ paths:
                     internalCode: BOOKING_CANNOT_BE_CANCELLED
                     message: Booking cannot be cancelled - it is being refunded or already expired.
 
+  /bonusCards:
+    post:
+      tags: 
+        - Bonus Cards
+      summary: Создать бонусную карту
+      requestBody:
+        required: true
+        content: 
+          application/json:
+            schema:
+              type: object
+              properties:
+                  userId:
+                    description: Идентфикатор пользователя, запрашивающего  создание бонусной карты.
+                    type: integer
+                    example: 2143134
+          application/xml:
+            schema:
+              type: object
+              properties:
+                  userId:
+                    description: Идентфикатор пользователя, запрашивающего  создание бонусной карты.
+                    type: integer
+                    example: 2143134
+      responses:
+        '201':
+          description: Карта была создана.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/bonusCardData'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/bonusCardData'
+        '400':
+          description: | 
+            Возможные ошибки:
+              - INVALID_JSON
+              - INVALID_PARAMETER
+              - REQUIRED_PARAMETER_MISSING
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidJson:
+                  summary: Invalid JSON
+                  value:
+                    code: 400
+                    internalCode: INVALID_JSON
+                    message: Invalid JSON in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing." 
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidXML:
+                  summary: Invalid XML
+                  value:
+                    code: 400
+                    internalCode: INVALID_XML
+                    message: Invalid XML in request body.
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing." 
+        '401':
+          description: | 
+            Возможные ошибки:
+              - UNAUTHORIZED — Authentication is required or has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+        '403':
+          description: |
+            Возможные ошибки:
+              - FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+        '404':
+          description: |
+            Возможные ошибки:
+              - SEANCE_NOT_FOUND
+              - USER_NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                seanceNotFound:
+                  summary: Seance not found
+                  value:
+                    code: 404
+                    internalCode: SEANCE_NOT_FOUND
+                    message: Seance was not found.
+                userNotFound:
+                  summary: User not found
+                  value:
+                    code: 404
+                    internalCode: USER_NOT_FOUND
+                    message: User was not found.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                seanceNotFound:
+                  summary: Seance not found
+                  value:
+                    code: 404
+                    internalCode: SEANCE_NOT_FOUND
+                    message: Seance was not found.
+                userNotFound:
+                  summary: User not found
+                  value:
+                    code: 404
+                    internalCode: USER_NOT_FOUND
+                    message: User was not found.
+        '409':
+          description: |
+            Возможные ошибки:
+              - ACTIVE_BONUS_CARD_EXISTS
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                activeBonusCarExists:
+                  summary: User already has an active bonus card.
+                  value:
+                    code: 409
+                    internalCode: ACTIVE_BONUS_CARD_EXISTS
+                    message: User already has an active bonus card.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                activeBonusCarExists:
+                  summary: User already has an active bonus card.
+                  value:
+                    code: 409
+                    internalCode: ACTIVE_BONUS_CARD_EXISTS
+                    message: User already has an active bonus card.
+  /bonusCards/{bonusCardId}:
+    get:
+      tags:
+        - Bonus Cards
+      summary: Посмотреть данные бонусной карты.
+      parameters:
+        - name: bonusCardId
+          in: path
+          required: true
+          schema:
+            type: integer
+            description: Идентификатор бонусной карты.
+      responses: 
+        '200':
+          description: Карта существует и ее данные были получены.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/bonusCardData'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/bonusCardData'
+        '400':
+          description: | 
+            Возможные ошибки:
+              - INVALID_PARAMETER
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'bonusCardId' has an invalid value."
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'bonusCardId' has an invalid value."
+        '401':
+          description: | 
+            Возможные ошибки:
+              - UNAUTHORIZED — Authentication is required or has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+        '403':
+          description: |
+            Возможные ошибки:
+              - FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+        '404':
+          description: |
+            Возможные ошибки:
+              - BONUS_CARD_NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                bonusCardNotFound:
+                  summary: Bonus card not found
+                  value:
+                    code: 404
+                    internalCode: BONUS_CARD_NOT_FOUND
+                    message: Bonus card was not found.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                bonusCardNotFound:
+                  summary: Bonus card not found
+                  value:
+                    code: 404
+                    internalCode: BONUS_CARD_NOT_FOUND
+                    message: Bonus card was not found.
+  /bonusCards/{bonusCardId}/close:
+    patch:
+      tags:
+        - Bonus Cards
+      summary: Закрыть бонусную карту. Бонусы при этом не списываются, новые не начисляются.
+      
+      parameters:
+        - name: bonusCardId
+          in: path
+          required: true
+          schema:
+            type: integer
+            description: Идентификатор бонусной карты.
+      responses: 
+        '200':
+          description: Карта была закрыта.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                    bonusCardId:
+                      description: Уникальный идентификатор бонусной карты.
+                      type: integer
+                      example: 12361235
+                    status:
+                      description: Статус бонусной карты. Назначается Closed.
+                      type: integer
+                      example: Closed
+            application/xml:
+              schema:
+                type: object
+                properties:
+                    bonusCardId:
+                      description: Уникальный идентификатор бонусной карты.
+                      type: integer
+                      example: 12361235
+                    status:
+                      description: Статус бонусной карты. Назначается Closed.
+                      type: integer
+                      example: Closed
+        '400':
+          description: | 
+            Возможные ошибки:
+              - INVALID_PARAMETER
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'bonusCardId' has an invalid value."
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'bonusCardId' has an invalid value."
+        '401':
+          description: | 
+            Возможные ошибки:
+              - UNAUTHORIZED — Authentication is required or has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+        '403':
+          description: |
+            Возможные ошибки:
+              - FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+        '404':
+          description: |
+            Возможные ошибки:
+              - BONUS_CARD_NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                bonusCardNotFound:
+                  summary: Bonus card not found
+                  value:
+                    code: 404
+                    internalCode: BONUS_CARD_NOT_FOUND
+                    message: Bonus card was not found.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                bonusCardNotFound:
+                  summary: Bonus card not found
+                  value:
+                    code: 404
+                    internalCode: BONUS_CARD_NOT_FOUND
+                    message: Bonus card was not found.
+  /bonusCards/reports:
+    get:
+      tags:
+        - Bonus Cards
+      summary: Позволяет получить данные по использованию бонусов на конкретный месяц. Должен быть доступен только пользователю с ролью Администратор.
+      security: 
+        - adminAuth: []
+      parameters:
+        - name: month
+          in: query
+          required: true
+          schema:
+            type: string
+            description: Идентификатор бонусной карты.
+            example: "2026-03"
+        - name: userId
+          in: query
+          required: true
+          schema:
+            type: integer
+            description: Идентификатор пользоваеля.
+            example: 12314
+      responses:
+        '200':
+          description: Данные изменены
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  month: 
+                    description: Идентификатор бонусной карты.
+                    type: string
+                    example: "2026-03"
+                  totalBookings:
+                    description:  Общее кол-во оплаченных бронирований.
+                    type: integer
+                    example: 23
+                  bonusCardBookings: 
+                    description: Кол-во оплаченных бронирований с привязанной бонусной картой.
+                    type: integer
+                    example: 12
+                  bonusCardPercentage:
+                    description: Доля оплаченных бронирований с бонусной картой от общего кол-ва. Рассчитывается как "(bonusCardBookings/totalBookings)*100" 
+                    type: integer
+                    example: 50
+                  totalTicketCost:
+                    description: Общая стоимость оплаченных бронирований.
+                    type: integer
+                    example: 1234
+                  bonusPointsSpent:
+                    description: Общая сумма использованных баллов для оплаченных  бронирований.
+                    type: integer
+                    example: 300
+                  bonusPaymentPercentage:
+                    description: Доля стоимости бронирований оплаченных бонусами. Учитываются только бронирования со статусом "Confirmed". Рассчитывается как "(bonusPointsSpent/totalTicketCost)*100".
+                    type: integer
+                    example: 50
+            application/xml:
+              schema:
+                type: object
+                properties:
+                  month: 
+                    description: Идентификатор бонусной карты.
+                    type: string
+                    example: "2026-03"
+                  totalBookings:
+                    description:  Общее кол-во оплаченных бронирований.
+                    type: integer
+                    example: 23
+                  bonusCardBookings: 
+                    description: Кол-во оплаченных бронирований с привязанной бонусной картой.
+                    type: integer
+                    example: 12
+                  bonusCardPercentage:
+                    description: Доля оплаченных бронирований с бонусной картой от общего кол-ва. Рассчитывается как "(bonusCardBookings/totalBookings)*100" 
+                    type: integer
+                    example: 50
+                  totalTicketCost:
+                    description: Общая стоимость оплаченных бронирований.
+                    type: integer
+                    example: 1234
+                  bonusPointsSpent:
+                    description: Общая сумма использованных баллов для оплаченных  бронирований.
+                    type: integer
+                    example: 300
+                  bonusPaymentPercentage:
+                    description: Доля стоимости бронирований оплаченных бонусами. Учитываются только бронирования со статусом "Confirmed". Рассчитывается как "(bonusPointsSpent/totalTicketCost)*100".
+                    type: integer
+                    example: 50
+
+        '400':
+          description: | 
+            Возможные ошибки:
+              - INVALID_PARAMETER
+              - REQUIRED_PARAMETER_MISSING
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing." 
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalidParameter:
+                  summary: Invalid parameter
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'userId'  is missing." 
+        '401':
+          description: | 
+            Возможные ошибки:
+              - UNAUTHORIZED — Authentication is required or has failed.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User is unauthorized.
+                  value:
+                    code: 401
+                    internalCode: UNAUTHORIZED
+                    message: Authentication is required or has failed.
+        '403':
+          description: |
+            Возможные ошибки:
+              - FORBIDDEN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                forbidden:
+                  summary: User has no permissions.
+                  value:
+                    code: 403
+                    internalCode: FORBIDDEN
+                    message: User doesnt have permissions to perform this action.
+        '404':
+          description: |
+            Возможные ошибки:
+              - USER_NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                userNotFound:
+                  summary: User not found
+                  value:
+                    code: 404
+                    internalCode: USER_NOT_FOUND
+                    message: User was not found.
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                userNotFound:
+                  summary: User not found
+                  value:
+                    code: 404
+                    internalCode: USER_NOT_FOUND
+                    message: User was not found.
 
 components:
   securitySchemes:
@@ -1899,6 +2564,38 @@ components:
             enum:
               - Reserved
               - Booked
+    bonusCardData:
+      description: Данные по конкретной карте
+      type: object
+      properties:
+        bonusCardId: 
+          description: Уникальный идентификатор бонусной карты.
+          type: integer
+          example: 2321412
+        userId: 
+          description: Идентификатор пользователя. 
+          type: integer
+          example: 47328947
+        cardNumber:
+          description: Идентификатор бонусной карты, который видит пользователь.
+          type: string
+          example: "card-123"
+        status:
+          description: Статус карты.
+          type: string
+          enum: 
+            - Active
+            - Closed 
+        balance: 
+          description: Баланс бонусной карты в копейках (т.е. 12321 = 123.21 рублей). Может быть нулевым или отрицательным. Не может быть пустым.
+          nullable: false
+          type: integer
+          example: 12321
+        createdAt: 
+          description: Дата создания карты
+          type: string
+          format: date & time
+          example: "2026-11-01 12:05:22"
     ErrorResponse:
       type: object
       required:
@@ -1922,3 +2619,5 @@ tags:
     description: Операции с киносеансами
   - name: Booking
     description: Операции с бронью.
+  - name: Bonus Cards
+    description: Операции по бонусным картам
