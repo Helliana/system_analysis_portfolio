@@ -368,7 +368,7 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
                 auditoriumOccupied:
-                  summary: User has no permissions.
+                  summary: Auditorium is already occupied.
                   value:
                     code: 409
                     internalCode: AUDITORIUM_OCCUPIED
@@ -378,7 +378,7 @@ paths:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
                 auditoriumOccupied:
-                  summary: User has no permissions.
+                  summary: Auditorium is already occupied.
                   value:
                     code: 409
                     internalCode: AUDITORIUM_OCCUPIED
@@ -734,12 +734,6 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
-                invalidJson:
-                  summary: Invalid JSON
-                  value:
-                    code: 400
-                    internalCode: INVALID_JSON
-                    message: Invalid JSON in request body.
                 invalidParameter:
                   summary: Invalid parameter
                   value:
@@ -756,18 +750,18 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
-                invalidJson:
-                  summary: Invalid JSON
-                  value:
-                    code: 400
-                    internalCode: INVALID_JSON
-                    message: Invalid JSON in request body.
                 invalidParameter:
                   summary: Invalid parameter
                   value:
                     code: 400
                     internalCode: INVALID_PARAMETER
                     message: "Parameter 'userId' has an invalid value."
+                requiredParameterMissing:
+                  summary: Required parameter is missing.
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Required parameter 'seanceId'  is missing." 
         '401':
           description: | 
             Возможные ошибки:
@@ -821,41 +815,41 @@ paths:
         '404':
           description: |
             Возможные ошибки:
-              - MOVIE_NOT_FOUND
-              - AUDITORIUM_NOT_FOUND
+              - SEANCE_NOT_FOUND
+              - USER_NOT_FOUND
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
-                movieNotFound:
-                  summary: Movie not found
+                seanceNotFound:
+                  summary: Seance not found
                   value:
                     code: 404
-                    internalCode: MOVIE_NOT_FOUND
-                    message: Movie was not found.
-                auditoriumNotFound:
-                  summary: Auditorium not found
+                    internalCode: SEANCE_NOT_FOUND
+                    message: Seance was not found.
+                userNotFound:
+                  summary: User not found
                   value:
                     code: 404
-                    internalCode: AUDITORIUM_NOT_FOUND
-                    message: Auditorium was not found.
+                    internalCode: USER_NOT_FOUND
+                    message: User was not found.
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
               examples:
-                movieNotFound:
-                  summary: Movie not found
+                seanceNotFound:
+                  summary: Seance not found
                   value:
                     code: 404
-                    internalCode: MOVIE_NOT_FOUND
-                    message: Movie was not found.
-                auditoriumNotFound:
-                  summary: Auditorium not found
+                    internalCode: SEANCE_NOT_FOUND
+                    message: Seance was not found.
+                userNotFound:
+                  summary: User not found
                   value:
                     code: 404
-                    internalCode: AUDITORIUM_NOT_FOUND
-                    message: Auditorium was not found.
+                    internalCode: USER_NOT_FOUND
+                    message: User was not found.
   /bookings/{bookingId}:
     get:
       tags:
@@ -880,12 +874,21 @@ paths:
                   - type: object
                     properties: 
                       bonusPointsReceived:
-                        description: Кол-во начисленных бонусов. Рассчитывается как 10% от totalPrice. Может быть 0 если статус бронирования Pending.
+                        description: Кол-во начисленных бонусов. Рассчитывается как 10% от денежной суммы после вычета использованных бонусов. Может быть 0 если статус бронирования Pending.
+                        nullable: true
                         type: integer
                         example: 1234543
             application/xml:
               schema:
-                $ref: '#/components/schemas/booking'
+                allOf:
+                  - $ref: '#/components/schemas/booking'
+                  - type: object
+                    properties: 
+                      bonusPointsReceived:
+                        description: Кол-во начисленных бонусов. Рассчитывается как 10% от денежной суммы после вычета использованных бонусов. Может быть 0 если статус бронирования Pending.
+                        nullable: true
+                        type: integer
+                        example: 1234543
         '400':
           description: | 
             Возможные ошибки:
@@ -900,7 +903,7 @@ paths:
                   value:
                     code: 400
                     internalCode: INVALID_PARAMETER
-                    message: "Parameter 'userId' has an invalid value."
+                    message: "Parameter 'bookingId' has an invalid value."
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
@@ -910,7 +913,7 @@ paths:
                   value:
                     code: 400
                     internalCode: INVALID_PARAMETER
-                    message: "Parameter 'userId' has an invalid value."
+                    message: "Parameter 'bookingId' has an invalid value."
         '401':
           description: | 
             Возможные ошибки:
@@ -1034,16 +1037,13 @@ paths:
                             description: Номер места в зале.
                             type: integer
                             example: 21
-                    required:
-                      - userId
-                      - seance
-                      - bookedSeats
+
                 cardNumber:
-                  description: Номер бонусной карты
+                  description: Номер активной бонусной карты пользователя. Карта должна принадлежать пользователю, указанному в userId. Если номер карты передан без bonusPointsSpent, карта привязывается к бронированию без списания бонусов и используется для начисления бонусов после успешной оплаты.
                   type: string
                   example: "CARD-12345" 
-                bonusPointsToSpend:
-                  description: Кол-во потраченных бонусов
+                bonusPointsSpent:
+                  description: Количество бонусных баллов, которые пользователь хочет использовать для оплаты бронирования. Может быть указано только вместе с cardNumber. Не может превышать 50% стоимости билетов. Если значение равно 0, бонусные баллы не списываются, но бонусная карта привязывается к бронированию.
                   type: integer
                   example: 324 
           application/xml:
@@ -1088,11 +1088,11 @@ paths:
                             type: integer
                             example: 21
                 cardNumber:
-                  description: Номер бонусной карты
+                  description: Номер активной бонусной карты пользователя. Карта должна принадлежать пользователю, указанному в userId. Если номер карты передан без bonusPointsSpent, карта привязывается к бронированию без списания бонусов и используется для начисления бонусов после успешной оплаты.
                   type: string
                   example: "CARD-12345" 
-                bonusPointsToSpend:
-                  description: Кол-во потраченных бонусов
+                bonusPointsSpent:
+                  description: Количество бонусных баллов, которые пользователь хочет использовать для оплаты бронирования. Может быть указано только вместе с cardNumber. Не может превышать 50% стоимости билетов. Если значение равно 0, бонусные баллы не списываются, но бонусная карта привязывается к бронированию.
                   type: integer
                   example: 324 
       responses:
@@ -1128,12 +1128,18 @@ paths:
                     code: 400
                     internalCode: INVALID_PARAMETER
                     message: "Parameter 'userId' has an invalid value."
+                bonusPointsWithoutCard:
+                  summary: Bonus points specified without bonus card number
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'bonusPointsSpent' cannot be specified without 'cardNumber'."
                 requiredParameterMissing:
                   summary: Required parameter is missing.
                   value:
                     code: 400
-                    internalCode: INVALID_PARAMETER
-                    message: "Required parameter 'userId'  is missing."    
+                    internalCode: REQUIRED_PARAMETER_MISSING
+                    message: "Required parameter 'userId' is missing."    
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
@@ -1150,12 +1156,19 @@ paths:
                     code: 400
                     internalCode: INVALID_PARAMETER
                     message: "Parameter 'userId' has an invalid value."
+                bonusPointsWithoutCard:
+                  summary: Bonus points specified without bonus card number
+                  value:
+                    code: 400
+                    internalCode: INVALID_PARAMETER
+                    message: "Parameter 'bonusPointsSpent' cannot be specified without 'cardNumber'."
                 requiredParameterMissing:
                   summary: Required parameter is missing.
                   value:
                     code: 400
-                    internalCode: INVALID_PARAMETER
-                    message: "Required parameter 'userId'  is missing." 
+                    internalCode: REQUIRED_PARAMETER_MISSING
+                    message: "Required parameter 'userId' is missing." 
+
         '401':
           description: | 
             Возможные ошибки:
@@ -1277,7 +1290,7 @@ paths:
                     internalCode: SEANCE_NOT_AVAILABLE
                     message: Seance is unavailable for booking.
                 seatsAlreadyReserved:
-                  summary: Selected seats were alreasy reserved by someone.
+                  summary: Selected seats were already reserved by someone.
                   value:
                     code: 409
                     internalCode: SEATS_ALREADY_RESERVED
@@ -1311,7 +1324,7 @@ paths:
                     internalCode: SEANCE_NOT_AVAILABLE
                     message: Seance is unavailable for booking.
                 seatsAlreadyReserved:
-                  summary: Selected seats were alreasy reserved by someone.
+                  summary: Selected seats were already reserved by someone.
                   value:
                     code: 409
                     internalCode: SEATS_ALREADY_RESERVED
@@ -1474,8 +1487,8 @@ paths:
                   summary: Required parameter is missing.
                   value:
                     code: 400
-                    internalCode: INVALID_PARAMETER
-                    message: "Required parameter 'userId'  is missing."    
+                    internalCode: REQUIRED_PARAMETER_MISSING
+                    message: "Required parameter 'userId' is missing."    
             application/xml:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
@@ -1496,8 +1509,8 @@ paths:
                   summary: Required parameter is missing.
                   value:
                     code: 400
-                    internalCode: INVALID_PARAMETER
-                    message: "Required parameter 'userId'  is missing." 
+                    internalCode: REQUIRED_PARAMETER_MISSING
+                    message: "Required parameter 'userId' is missing." 
         '401':
           description: | 
             Возможные ошибки:
@@ -1838,17 +1851,14 @@ components:
         bonusCardId:
           description: Номер бонусной карты (системный)
           type: integer
-          example: 1234543
-        cardNumber:
-          description: Номер бонусной карты (что видит пользователь)
-          type: string
-          example: "CARD-12345" 
+          nullable: true
+          example: 1234543 
         bonusPointsSpent:
-          description: Кол-во потраченных бонусов
+          description: Количество бонусных баллов, которые пользователь хочет использовать для оплаты бронирования. Может быть указано только вместе с cardNumber. Не может превышать 50% стоимости билетов. Если значение равно 0, бонусные баллы не списываются, но бонусная карта привязывается к бронированию.
           type: integer
           example: 324 
         cashAmount:
-          description: Кол-во потраченных бонусов
+          description: Денежная сумма, оплаченная после списания бонусных баллов, в копейках.
           type: integer
           example: 324 
     bookedSeats:
